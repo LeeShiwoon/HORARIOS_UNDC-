@@ -43,7 +43,7 @@ Sistema web de visualización y gestión de horarios académicos generados media
 ## 🛠️ Tecnologías
 
 - **Frontend:** React 19 + Vite 7
-- **Autenticación:** Firebase Authentication (Proyecto: horario-epis-cda4d)
+- **Autenticación:** Firebase Authentication
 - **Estilos:** CSS3 con diseño institucional
 - **Backend:** Python con Algoritmo Genético (Google Cloud Run)
 - **Seguridad:** Token JWT en todas las peticiones HTTP
@@ -53,7 +53,7 @@ Sistema web de visualización y gestión de horarios académicos generados media
 ### Requisitos Previos
 - Node.js 18+
 - npm 9+
-- Cuenta de Firebase (ya configurada: horario-epis-cda4d)
+- Cuenta de Firebase configurada
 
 ### Pasos de Instalación
 
@@ -65,8 +65,9 @@ cd HORARIOS_UNDC-
 npm install
 
 # 3. Configurar variables de entorno
-# El archivo .env ya está configurado con las credenciales correctas
-# Si necesitas cambiar algo, edita .env
+# Copia .env.example como .env y configura las variables con tus credenciales
+cp .env.example .env
+# Edita .env con tus credenciales de Firebase y URL del backend
 
 # 4. Iniciar servidor de desarrollo
 npm run dev
@@ -84,19 +85,22 @@ El backend **requiere autenticación** con Firebase. Sin un usuario autenticado,
 ### **Cómo funciona:**
 
 1. **Usuario inicia sesión** → Firebase genera Token JWT
-2. **Token se incluye** en headers de cada petición HTTP:
+2. **Token se incluye** en headers de cada petición HTTP
 3. **Backend valida** el token con Firebase
 4. **Si es válido** → Respuesta 200 con datos
 5. **Si no es válido** → Respuesta 401 Unauthorized
 
-### **Configuración Actual (.env):**
-```bash
-# Backend API
+### **Configuración de Variables de Entorno:**
 
-## 🔐 Configuración de Firebase (Ya Configurado)
+Consulta el archivo `.env.example` para ver todas las variables requeridas:
+- `VITE_API_BASE_URL` - URL de tu backend
+- `VITE_FIREBASE_*` - Credenciales de Firebase
 
-2. Habilita **Authentication → Google** como método de inicio de sesión
-3. Copia las credenciales al archivo `.env`:
+## 🔐 Configuración de Firebase
+
+1. Crea un proyecto en [Firebase Console](https://console.firebase.google.com/)
+2. Habilita **Authentication → Google** y **Email/Password** como métodos de inicio de sesión
+3. Copia las credenciales al archivo `.env`
 
 ## 🌐 Conexión con el Backend
 
@@ -213,3 +217,5 @@ El diseño utiliza los colores oficiales de la UNDC:
 ---
 
 **Sistema de Horarios Académicos v1.0** - Generación inteligente mediante Algoritmos Genéticos
+
+Añadido
