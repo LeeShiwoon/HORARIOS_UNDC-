@@ -101,15 +101,6 @@ El backend **requiere autenticación** con Firebase. Sin un usuario autenticado,
 2. Habilita **Authentication → Google** como método de inicio de sesión
 3. Copia las credenciales al archivo `.env`:
 
-```env
-VITE_FIREBASE_API_KEY=tu_api_key
-VITE_FIREBASE_AUTH_DOMAIN=tu_proyecto.firebaseapp.com
-VITE_FIREBASE_PROJECT_ID=tu_project_id
-VITE_FIREBASE_STORAGE_BUCKET=tu_storage_bucket
-VITE_FIREBASE_MESSAGING_SENDER_ID=tu_sender_id
-VITE_FIREBASE_MEASUREMENT_ID=tu_measurement_id
-```
-
 ## 🌐 Conexión con el Backend
 
 El frontend se conecta con el backend del algoritmo genético desplegado en Google Cloud Run.
