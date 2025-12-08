@@ -85,9 +85,6 @@ El backend **requiere autenticación** con Firebase. Sin un usuario autenticado,
 
 1. **Usuario inicia sesión** → Firebase genera Token JWT
 2. **Token se incluye** en headers de cada petición HTTP:
-   ```javascript
-   Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZC...
-   ```
 3. **Backend valida** el token con Firebase
 4. **Si es válido** → Respuesta 200 con datos
 5. **Si no es válido** → Respuesta 401 Unauthorized
