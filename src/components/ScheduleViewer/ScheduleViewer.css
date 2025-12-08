@@ -885,3 +885,27 @@
   color: #00ff00;
   text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
 }
+
+.btn-cancel {
+  background: linear-gradient(135deg, #FF5252, #D32F2F);
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(211, 47, 47, 0.3);
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+.btn-cancel:hover {
+  background: linear-gradient(135deg, #D32F2F, #B71C1C);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(211, 47, 47, 0.4);
+}
+
+.btn-cancel:active {
+  transform: translateY(0);
+}

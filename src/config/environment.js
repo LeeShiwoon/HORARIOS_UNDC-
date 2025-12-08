@@ -55,6 +55,7 @@ export const API_CONFIG = {
     SAVE: '/save',
     LATEST: '/schedule/latest',
     PROGRESS: '/progress',
+    CANCEL: '/cancel',
   },
 };
 

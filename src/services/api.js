@@ -280,6 +280,16 @@ class ApiService {
     return this._get(`${API_CONFIG.ENDPOINTS.PROGRESS}/${jobId}`);
   }
 
+  /**
+   * Cancela un trabajo de generación en curso
+   * @param {string} jobId - ID del trabajo a cancelar
+   * @returns {Promise<object>} - Resultado de la cancelación
+   */
+  async cancelGeneration(jobId) {
+    logger.warn(`🛑 Solicitando cancelación del trabajo ${jobId}...`);
+    return this._post(`${API_CONFIG.ENDPOINTS.CANCEL}/${jobId}`);
+  }
+
   async getStatistics() {
     logger.info('📊 Obteniendo estadísticas...');
     return this._get(API_CONFIG.ENDPOINTS.STATISTICS);
@@ -417,6 +427,7 @@ export const downloadScheduleCSV = (ciclo) => apiService.downloadScheduleCSV(cic
 export const getLatestSchedule = () => apiService.getLatestSchedule();
 export const saveSchedule = (schedule) => apiService.saveSchedule(schedule);
 export const checkGenerationProgress = (jobId) => apiService.checkGenerationProgress(jobId);
+export const cancelGeneration = (jobId) => apiService.cancelGeneration(jobId);
 
 // Exporta la función de diagnóstico
 export const diagnoseSystem = () => apiService.diagnose();

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import {
   checkConnection,
   getSchedules,
@@ -6,7 +6,9 @@ import {
   downloadScheduleCSV,
   getLatestSchedule,
   saveSchedule,
-  generateSchedules
+  generateSchedules,
+  checkGenerationProgress,
+  cancelGeneration
 } from '../../services/api';
 import Header from '../common/Header';
 import Footer from '../common/Footer';
@@ -191,6 +193,7 @@ function ScheduleViewer({ user, onNavigateBack }) {
         setError(result.message || 'Error al guardar el horario');
       }
     } catch (err) {
+      console.error('Error saving schedule:', err);
       setError('Error al conectar con el servidor para guardar');
     } finally {
       setLoading(false);
@@ -238,6 +241,32 @@ function ScheduleViewer({ user, onNavigateBack }) {
     }
 
     setLoading(false);
+  };
+
+  const handleCancelGeneration = async () => {
+    if (!window.confirm('¿Deseas detener la generación? El proceso se cancelará en el servidor.')) return;
+
+    // Obtener ID del trabajo actual
+    const jobId = localStorage.getItem('active_job_id');
+
+    // 1. Detener polling inmediatamente visualmente
+    stopPolling();
+    setIsGenerating(false);
+    setLoading(false);
+    setProgress(0);
+    setGenerationStatus('cancelado');
+    localStorage.removeItem('active_job_id');
+
+    if (jobId) {
+      try {
+        // 2. Avisar al backend (fire and forget visualmente, pero importante)
+        await cancelGeneration(jobId);
+        setSuccessMessage('🛑 Generación cancelada correctamente.');
+        setTimeout(() => setSuccessMessage(''), 3000);
+      } catch (err) {
+        console.error("Error al cancelar en servidor:", err);
+      }
+    }
   };
 
   const renderScheduleTable = () => {
@@ -394,6 +423,11 @@ function ScheduleViewer({ user, onNavigateBack }) {
                 <span className="fitness-value">{fitness}</span>
               </div>
             )}
+            <div className="progress-actions" style={{ marginTop: '20px' }}>
+              <button onClick={handleCancelGeneration} className="btn-cancel">
+                🛑 Detener Proceso
+              </button>
+            </div>
             <p className="progress-hint">Esto puede tomar unos segundos. Por favor espera a que el algoritmo converja.</p>
           </div>
         )}
