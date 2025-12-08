@@ -106,6 +106,7 @@ function ScheduleViewer({ user, onNavigateBack }) {
         // PERSISTENCIA: Guardar ID para reanudar si se recarga la página
         localStorage.setItem('active_job_id', jobId);
 
+        setLoading(false); // LIBERAR UI para permitir cancelación
         startPolling(jobId);
       } else {
         throw new Error(startResult.message || 'No se recibió ID del trabajo');
@@ -439,7 +440,7 @@ function ScheduleViewer({ user, onNavigateBack }) {
           <div className="controls-grid">
             <button
               onClick={handleLoadSchedules}
-              disabled={loading || !connectionStatus?.success}
+              disabled={loading || !connectionStatus?.success || isGenerating}
               className="btn-load-all"
             >
               📚 Ver Todo
@@ -452,7 +453,7 @@ function ScheduleViewer({ user, onNavigateBack }) {
                   <button
                     key={cycle}
                     onClick={() => handleLoadCycleSchedule(cycle)}
-                    disabled={loading || !connectionStatus?.success}
+                    disabled={loading || !connectionStatus?.success || isGenerating}
                     className={`btn-cycle ${selectedCycle === cycle ? 'active' : ''}`}
                   >
                     {cycle}
@@ -465,7 +466,7 @@ function ScheduleViewer({ user, onNavigateBack }) {
               <div className="download-buttons">
                 <button
                   onClick={() => handleDownloadCSV()}
-                  disabled={loading || !connectionStatus?.success}
+                  disabled={loading || !connectionStatus?.success || isGenerating}
                   className="btn-download"
                 >
                   📥 CSV (Todo)
