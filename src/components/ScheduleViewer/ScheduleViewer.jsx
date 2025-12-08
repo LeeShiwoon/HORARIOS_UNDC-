@@ -3,6 +3,7 @@ import { checkConnection, getSchedules, getScheduleByCycle, downloadScheduleCSV 
 import Header from '../common/Header';
 import Footer from '../common/Footer';
 import './ScheduleViewer.css';
+import.meta.env.VITE_API_BASE_URL
 
 function ScheduleViewer({ user, onNavigateBack }) {
   const [loading, setLoading] = useState(false);
@@ -152,7 +153,7 @@ function ScheduleViewer({ user, onNavigateBack }) {
                 <div>
                   <h4>Conexión Exitosa</h4>
                   <p>{connectionStatus.message}</p>
-                  <code className="api-url">https://horario-epis-343555531916.us-west1.run.app</code>
+                  <code className="api-url">{import.meta.env.VITE_API_BASE_URL}</code>
                 </div>
               </div>
             ) : (
