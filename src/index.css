@@ -1,28 +1,32 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@import "tailwindcss";
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* 
+ * Variables CSS personalizadas para colores UNDC
+ * Se usan directamente en las clases: bg-[var(--undc-blue)]
+ */
+:root {
+  /* Colores institucionales UNDC */
+  --undc-blue: #003087;
+  --undc-blue-dark: #001e51;
+  --undc-blue-light: #33579f;
+  --undc-green: #228b22;
+  --undc-gold: #d4af37;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* Estilos base personalizados */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
-  min-width: 100%;
+  background-color: #f9fafb; /* bg-gray-50 */
+  color: #111827; /* text-gray-900 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
-  overflow-x: hidden;
+  font-family: 'Inter', system-ui, sans-serif;
 }
 
 #root {
-  width: 100%;
   min-height: 100vh;
 }

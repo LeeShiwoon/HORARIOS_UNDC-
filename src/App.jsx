@@ -1,44 +1,44 @@
-import { useState, useEffect } from 'react';
-import { onAuthStateChange } from './firebase/auth';
-import Login from './components/Login';
-import MainPage from './components/MainPage';
-import ScheduleViewer from './components/ScheduleViewer/ScheduleViewer';
-import './App.css';
+/**
+ * App.jsx - Componente principal de la aplicación
+ * Usa AuthContext para manejar autenticación
+ */
+import { useState } from 'react';
+import { useAuth } from './context';
+import { LoginPage, DashboardPage, SchedulesPage } from './pages';
+import { Spinner } from './components/ui';
 
 function App() {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const { user, loading } = useAuth();
   const [currentView, setCurrentView] = useState('main'); // 'main' o 'schedules'
 
-  useEffect(() => {
-    const unsubscribe = onAuthStateChange((currentUser) => {
-      setUser(currentUser);
-      setLoading(false);
-    });
-
-    return () => unsubscribe();
-  }, []);
-
+  // Pantalla de carga mientras verifica autenticación
   if (loading) {
     return (
-      <div className="loading-container">
-        <div className="spinner"></div>
-        <p>Cargando...</p>
+      <div className="min-h-screen bg-gradient-to-br from-[var(--undc-blue)] to-gray-900 flex flex-col items-center justify-center">
+        <Spinner size="lg" />
+        <p className="text-white mt-4">Cargando...</p>
       </div>
     );
   }
 
-  const renderContent = () => {
-    if (currentView === 'schedules') {
-      return <ScheduleViewer user={user} onNavigateBack={() => setCurrentView('main')} />;
-    }
-    return <MainPage user={user} onNavigateToSchedules={() => setCurrentView('schedules')} />;
-  };
+  // Usuario no autenticado -> Login
+  if (!user) {
+    return <LoginPage />;
+  }
+
+  // Usuario autenticado -> Navegación entre páginas
+  if (currentView === 'schedules') {
+    return (
+      <SchedulesPage 
+        onNavigateBack={() => setCurrentView('main')} 
+      />
+    );
+  }
 
   return (
-    <div className="app">
-      {user ? renderContent() : <Login />}
-    </div>
+    <DashboardPage 
+      onNavigateToSchedules={() => setCurrentView('schedules')} 
+    />
   );
 }
 
