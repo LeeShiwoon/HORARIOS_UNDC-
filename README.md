@@ -46,7 +46,6 @@ Sistema web de visualización y gestión de horarios académicos generados media
 - **Autenticación:** Firebase Authentication (Proyecto: horario-epis-cda4d)
 - **Estilos:** CSS3 con diseño institucional
 - **Backend:** Python con Algoritmo Genético (Google Cloud Run)
-- **API:** https://horario-epis-343555531916.us-west1.run.app
 - **Seguridad:** Token JWT en todas las peticiones HTTP
 
 ## 📦 Instalación
@@ -60,7 +59,6 @@ Sistema web de visualización y gestión de horarios académicos generados media
 
 ```bash
 # 1. Clonar el repositorio
-git clone https://github.com/LeeShiwoon/HORARIOS_UNDC-.git
 cd HORARIOS_UNDC-
 
 # 2. Instalar dependencias
@@ -97,21 +95,9 @@ El backend **requiere autenticación** con Firebase. Sin un usuario autenticado,
 ### **Configuración Actual (.env):**
 ```bash
 # Backend API
-VITE_API_BASE_URL=https://horario-epis-343555531916.us-west1.run.app
-
-# Firebase (Proyecto: horario-epis-cda4d)
-VITE_FIREBASE_API_KEY=AIzaSyDxr9fvdOKufCWLvT3_1m54Frcs23xwjpY
-VITE_FIREBASE_AUTH_DOMAIN=horario-epis-cda4d.firebaseapp.com
-VITE_FIREBASE_PROJECT_ID=horario-epis-cda4d
-VITE_FIREBASE_STORAGE_BUCKET=horario-epis-cda4d.firebasestorage.app
-VITE_FIREBASE_MESSAGING_SENDER_ID=135247017864
-VITE_FIREBASE_APP_ID=1:135247017864:web:de4bba30b96ddb0eb36c3d
-VITE_FIREBASE_MEASUREMENT_ID=G-FCF8MJZ7T3
-```
 
 ## 🔐 Configuración de Firebase (Ya Configurado)
 
-1. Crea un proyecto en [Firebase Console](https://console.firebase.google.com/)
 2. Habilita **Authentication → Google** como método de inicio de sesión
 3. Copia las credenciales al archivo `.env`:
 
@@ -233,13 +219,6 @@ El diseño utiliza los colores oficiales de la UNDC:
 - Universidad Nacional de Cañete
 - Escuela Profesional de Ingeniería de Sistemas
 
-## 📧 Contacto
-
-- **Email:** epis@undc.edu.pe
-- **Institución:** Universidad Nacional de Cañete
-- **Repositorio:** [https://github.com/LeeShiwoon/HORARIOS_UNDC-](https://github.com/LeeShiwoon/HORARIOS_UNDC-)
-
-## 📝 Licencia
 
 © 2024 Universidad Nacional de Cañete - EPIS. Todos los derechos reservados.
 
