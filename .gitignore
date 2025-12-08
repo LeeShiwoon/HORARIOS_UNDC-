@@ -23,7 +23,12 @@ dist-ssr
 *.sln
 *.sw?
 
-# Environment variables
+# Environment variables (CRÍTICO - NUNCA COMMITEAR)
 .env
 .env.local
 .env.production
+.env.development
+.env.*.local
+
+# Netlify
+.netlify

@@ -1,0 +1,78 @@
+# ===== CONFIGURACIÓN DE NETLIFY =====
+# Configuración para deployment automático en Netlify
+
+[build]
+  # Comando de construcción
+  command = "npm run build"
+  
+  # Directorio de publicación (donde Vite genera los archivos)
+  publish = "dist"
+
+[build.environment]
+  # Versión de Node.js
+  NODE_VERSION = "18"
+  
+  # Variables de entorno para el escaneo de secretos
+  # Estas variables son PÚBLICAS (Firebase client credentials)
+  # La seguridad real está en Firebase Security Rules
+  SECRETS_SCAN_OMIT_KEYS = "VITE_FIREBASE_API_KEY,VITE_FIREBASE_APP_ID,VITE_FIREBASE_AUTH_DOMAIN,VITE_FIREBASE_MEASUREMENT_ID,VITE_FIREBASE_MESSAGING_SENDER_ID,VITE_FIREBASE_PROJECT_ID,VITE_FIREBASE_STORAGE_BUCKET,VITE_API_BASE_URL"
+
+# Configuración por contexto de deployment
+[context.production.environment]
+  VITE_APP_ENV = "production"
+  VITE_ENABLE_DEBUG_LOGS = "false"
+
+[context.deploy-preview.environment]
+  VITE_APP_ENV = "preview"
+  VITE_ENABLE_DEBUG_LOGS = "true"
+
+[context.branch-deploy.environment]
+  VITE_APP_ENV = "development"
+  VITE_ENABLE_DEBUG_LOGS = "true"
+
+# Redirecciones para SPA (React Router)
+# Todas las rutas que no sean archivos deben ir a index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Headers de seguridad
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Prevenir clickjacking
+    X-Frame-Options = "DENY"
+    
+    # Prevenir XSS attacks
+    X-XSS-Protection = "1; mode=block"
+    
+    # Prevenir MIME type sniffing
+    X-Content-Type-Options = "nosniff"
+    
+    # Política de referrer
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    
+    # Content Security Policy (ajustar según necesidades)
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.run.app wss://*.firebaseio.com; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com;"
+
+# Headers para assets estáticos (caché agresivo)
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    # Cache por 1 año (archivos con hash en el nombre)
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Headers para el service worker (si se usa en el futuro)
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    # No cachear el service worker
+    Cache-Control = "no-cache, no-store, must-revalidate"
+
+# Headers para el index.html
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    # No cachear el HTML principal
+    Cache-Control = "no-cache, no-store, must-revalidate"
