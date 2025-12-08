@@ -1,5 +1,5 @@
-import Header from './common/Header';
-import Footer from './common/Footer';
+import Header from '../components/common/Header';
+import Footer from '../components/common/Footer';
 import './MainPage.css';
 
 // Importar imágenes - REEMPLAZA ESTAS RUTAS CON TUS IMÁGENES REALES
@@ -24,14 +24,14 @@ function MainPage({ user, onNavigateToSchedules }) {
           <div className="intro-content">
             <div className="intro-text">
               <p className="lead-text">
-                La generación de horarios académicos es un problema complejo que enfrenta toda institución educativa. 
-                Coordinar múltiples cursos, profesores, aulas y grupos de estudiantes mientras se respetan restricciones 
+                La generación de horarios académicos es un problema complejo que enfrenta toda institución educativa.
+                Coordinar múltiples cursos, profesores, aulas y grupos de estudiantes mientras se respetan restricciones
                 de disponibilidad, capacidad y preferencias representa un desafío de optimización combinatoria.
               </p>
               <p>
-                En la Universidad Nacional de Cañete, específicamente en la Escuela Profesional de Ingeniería de Sistemas (EPIS), 
-                este problema se magnifica debido a la cantidad de variables involucradas: múltiples ciclos académicos, 
-                profesores con disponibilidad limitada, aulas con capacidades diferentes y la necesidad de evitar conflictos 
+                En la Universidad Nacional de Cañete, específicamente en la Escuela Profesional de Ingeniería de Sistemas (EPIS),
+                este problema se magnifica debido a la cantidad de variables involucradas: múltiples ciclos académicos,
+                profesores con disponibilidad limitada, aulas con capacidades diferentes y la necesidad de evitar conflictos
                 de horario tanto para docentes como para estudiantes.
               </p>
               <div className="problem-highlights">
@@ -69,8 +69,8 @@ function MainPage({ user, onNavigateToSchedules }) {
             <div className="algorithm-intro">
               <h3>¿Qué son los Algoritmos Genéticos?</h3>
               <p>
-                Los Algoritmos Genéticos son técnicas de optimización inspiradas en la evolución biológica natural. 
-                Utilizan conceptos como selección, cruce y mutación para evolucionar soluciones cada vez mejores 
+                Los Algoritmos Genéticos son técnicas de optimización inspiradas en la evolución biológica natural.
+                Utilizan conceptos como selección, cruce y mutación para evolucionar soluciones cada vez mejores
                 a problemas complejos.
               </p>
             </div>
@@ -164,10 +164,10 @@ function MainPage({ user, onNavigateToSchedules }) {
           </div>
           <div className="results-content">
             <p className="section-description">
-              El algoritmo genera horarios optimizados para todos los ciclos de la EPIS, 
+              El algoritmo genera horarios optimizados para todos los ciclos de la EPIS,
               presentados en un formato visual e interactivo que facilita su comprensión y uso.
             </p>
-            
+
             <div className="schedules-grid">
               {/* Placeholder para horarios */}
               {[1, 2, 3, 4, 5, 6].map((ciclo) => (
@@ -305,9 +305,9 @@ function MainPage({ user, onNavigateToSchedules }) {
             <div className="impact-quote">
               <span className="quote-icon">"</span>
               <p className="quote-text">
-                La optimización automatizada de horarios académicos no solo resuelve un problema logístico complejo, 
-                sino que mejora significativamente la calidad educativa al asegurar una distribución equitativa y 
-                eficiente de recursos, permitiendo que tanto estudiantes como profesores se enfoquen en lo que 
+                La optimización automatizada de horarios académicos no solo resuelve un problema logístico complejo,
+                sino que mejora significativamente la calidad educativa al asegurar una distribución equitativa y
+                eficiente de recursos, permitiendo que tanto estudiantes como profesores se enfoquen en lo que
                 realmente importa: el proceso de enseñanza-aprendizaje.
               </p>
               <span className="quote-icon closing">"</span>

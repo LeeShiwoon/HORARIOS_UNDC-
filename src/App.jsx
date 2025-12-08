@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { onAuthStateChange } from './firebase/auth';
-import Login from './components/Login';
-import MainPage from './components/MainPage';
-import ScheduleViewer from './components/ScheduleViewer/ScheduleViewer';
+import Login from './pages/Login';
+import MainPage from './pages/MainPage';
+import ScheduleViewer from './pages/ScheduleViewer/ScheduleViewer';
 import './App.css';
 
 function App() {
