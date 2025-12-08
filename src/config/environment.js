@@ -54,6 +54,7 @@ export const API_CONFIG = {
     DOWNLOAD_CSV: '/download/csv',
     SAVE: '/save',
     LATEST: '/schedule/latest',
+    PROGRESS: '/progress',
   },
 };
 

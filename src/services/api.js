@@ -270,6 +270,16 @@ class ApiService {
     return this._post(API_CONFIG.ENDPOINTS.GENERATE, config);
   }
 
+  /**
+   * Consulta el progreso de la generación
+   * @param {string} jobId - ID del trabajo de generación
+   * @returns {Promise<object>} - Estado del progreso
+   */
+  async checkGenerationProgress(jobId) {
+    // No logueamos cada poll para no saturar la consola
+    return this._get(`${API_CONFIG.ENDPOINTS.PROGRESS}/${jobId}`);
+  }
+
   async getStatistics() {
     logger.info('📊 Obteniendo estadísticas...');
     return this._get(API_CONFIG.ENDPOINTS.STATISTICS);
@@ -406,6 +416,7 @@ export const getStatistics = () => apiService.getStatistics();
 export const downloadScheduleCSV = (ciclo) => apiService.downloadScheduleCSV(ciclo);
 export const getLatestSchedule = () => apiService.getLatestSchedule();
 export const saveSchedule = (schedule) => apiService.saveSchedule(schedule);
+export const checkGenerationProgress = (jobId) => apiService.checkGenerationProgress(jobId);
 
 // Exporta la función de diagnóstico
 export const diagnoseSystem = () => apiService.diagnose();
