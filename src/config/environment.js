@@ -37,13 +37,13 @@ export const API_CONFIG = {
     'VITE_API_BASE_URL',
     import.meta.env.VITE_API_BASE_URL
   ),
-  
+
   // Timeout en milisegundos
   TIMEOUT: parseInt(import.meta.env.VITE_API_TIMEOUT || '30000', 10),
-  
+
   // Número máximo de reintentos
   MAX_RETRIES: parseInt(import.meta.env.VITE_API_MAX_RETRIES || '3', 10),
-  
+
   // Endpoints disponibles
   ENDPOINTS: {
     HEALTH: '/health',
@@ -52,6 +52,8 @@ export const API_CONFIG = {
     GENERATE: '/generate',
     STATISTICS: '/statistics',
     DOWNLOAD_CSV: '/download/csv',
+    SAVE: '/save',
+    LATEST: '/schedule/latest',
   },
 };
 

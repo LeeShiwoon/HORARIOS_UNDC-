@@ -35,7 +35,7 @@ import {
 const getAuthToken = async () => {
   try {
     const user = auth.currentUser;
-    
+
     if (!user) {
       logger.warn('⚠️ No hay usuario autenticado');
       return null;
@@ -56,16 +56,16 @@ const getAuthToken = async () => {
  */
 const getAuthHeaders = async () => {
   const token = await getAuthToken();
-  
+
   const headers = { ...JSON_HEADERS };
-  
+
   if (token) {
     headers['Authorization'] = `Bearer ${token}`;
     logger.debug('✅ Headers con autenticación configurados');
   } else {
     logger.warn('⚠️ Headers sin autenticación (sin usuario logueado)');
   }
-  
+
   return headers;
 };
 
@@ -103,7 +103,7 @@ class ApiService {
       });
 
       const data = await parseJSON(response);
-      
+
       logger.response(response.status, url, data);
       logger.timeEnd(`GET ${endpoint}`);
       logger.success(`Petición exitosa a ${endpoint}`);
@@ -147,7 +147,7 @@ class ApiService {
       });
 
       const data = await parseJSON(response);
-      
+
       logger.response(response.status, url, data);
       logger.timeEnd(`POST ${endpoint}`);
       logger.success(`Petición exitosa a ${endpoint}`);
@@ -173,7 +173,7 @@ class ApiService {
    */
   _handleError(error) {
     const errorMessage = detectNetworkError(error);
-    
+
     logger.error('Error detectado:', {
       nombre: error.name,
       mensaje: error.message,
@@ -200,7 +200,7 @@ class ApiService {
   async checkConnection() {
     logger.info('🔍 Verificando conexión con el backend...');
     logger.info(`📡 URL: ${this.baseURL}`);
-    
+
     // Verificar si hay usuario autenticado
     const user = auth.currentUser;
     if (!user) {
@@ -215,12 +215,12 @@ class ApiService {
         },
       };
     }
-    
+
     logger.success(`✅ Usuario autenticado: ${user.email}`);
 
     // Primero verifica si el servidor es alcanzable
     const reachable = await isServerReachable(this.baseURL);
-    
+
     if (!reachable) {
       logger.error('❌ El servidor no es alcanzable');
       return {
@@ -270,13 +270,28 @@ class ApiService {
     return this._post(API_CONFIG.ENDPOINTS.GENERATE, config);
   }
 
-  /**
-   * Obtiene estadísticas del algoritmo
-   * @returns {Promise<object>} - Estadísticas
-   */
   async getStatistics() {
     logger.info('📊 Obteniendo estadísticas...');
     return this._get(API_CONFIG.ENDPOINTS.STATISTICS);
+  }
+
+  /**
+   * Obtiene el último horario generado
+   * @returns {Promise<object>} - Último horario
+   */
+  async getLatestSchedule() {
+    logger.info('🔄 Recuperando último horario...');
+    return this._get(API_CONFIG.ENDPOINTS.LATEST);
+  }
+
+  /**
+   * Guarda el horario actual
+   * @param {Array} schedule - Lista de sesiones a guardar
+   * @returns {Promise<object>} - Resultado del guardado
+   */
+  async saveSchedule(schedule) {
+    logger.info('💾 Guardando horario...');
+    return this._post(API_CONFIG.ENDPOINTS.SAVE, { schedule });
   }
 
   /**
@@ -286,7 +301,7 @@ class ApiService {
    */
   async downloadScheduleCSV(ciclo = null) {
     logger.info(`💾 Descargando CSV${ciclo ? ` del ciclo ${ciclo}` : ' de todos los ciclos'}...`);
-    
+
     const params = ciclo ? { ciclo } : {};
     const url = buildURL(`${this.baseURL}${API_CONFIG.ENDPOINTS.DOWNLOAD_CSV}`, params);
     const controller = createAbortController(this.timeout);
@@ -304,7 +319,7 @@ class ApiService {
       });
 
       const blob = await response.blob();
-      
+
       logger.success('Archivo CSV descargado exitosamente');
 
       return {
@@ -324,7 +339,7 @@ class ApiService {
    */
   async diagnose() {
     logger.group('🔬 DIAGNÓSTICO DEL SISTEMA');
-    
+
     const diagnosis = {
       timestamp: new Date().toISOString(),
       backend: {
@@ -349,7 +364,7 @@ class ApiService {
     const startTime = performance.now();
     const reachable = await isServerReachable(this.baseURL);
     const endTime = performance.now();
-    
+
     diagnosis.backend.reachable = reachable;
     diagnosis.backend.latency = reachable ? Math.round(endTime - startTime) : null;
 
@@ -362,9 +377,9 @@ class ApiService {
     if (reachable) {
       const connectionResult = await this.checkConnection();
       diagnosis.backend.responding = connectionResult.success;
-      
+
       logger.info(`3️⃣ Endpoint raíz responde: ${connectionResult.success ? '✅ Sí' : '❌ No'}`);
-      
+
       if (!connectionResult.success) {
         logger.error('   Error:', connectionResult.message);
         diagnosis.error = connectionResult;
@@ -389,6 +404,8 @@ export const getScheduleByCycle = (ciclo) => apiService.getScheduleByCycle(ciclo
 export const generateSchedules = (config) => apiService.generateSchedules(config);
 export const getStatistics = () => apiService.getStatistics();
 export const downloadScheduleCSV = (ciclo) => apiService.downloadScheduleCSV(ciclo);
+export const getLatestSchedule = () => apiService.getLatestSchedule();
+export const saveSchedule = (schedule) => apiService.saveSchedule(schedule);
 
 // Exporta la función de diagnóstico
 export const diagnoseSystem = () => apiService.diagnose();

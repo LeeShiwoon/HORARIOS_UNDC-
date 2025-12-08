@@ -643,3 +643,109 @@
     padding: 10px 8px;
   }
 }
+
+/* ===== ACCIONES PRINCIPALES ===== */
+.main-actions-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.action-card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 2px solid #e0e0e0;
+  transition: transform 0.3s ease;
+  text-align: center;
+}
+
+.action-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.action-card h3 {
+  color: #003087;
+  margin-top: 0;
+  font-size: 22px;
+}
+
+.action-card p {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.btn-generate {
+  background: linear-gradient(135deg, #ffc107, #ff9800);
+  color: #333;
+}
+
+.btn-generate:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ff9800, #ffc107);
+  box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+}
+
+.btn-save {
+  background: linear-gradient(135deg, #003087, #1a4d8f);
+  color: white;
+}
+
+.btn-save:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1a4d8f, #003087);
+  box-shadow: 0 4px 15px rgba(0, 48, 135, 0.3);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== BANNER ÉXITO ===== */
+.success-banner {
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+  border-left: 5px solid #2e7d32;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  animation: slideDown 0.5s ease;
+}
+
+.success-icon {
+  font-size: 30px;
+}
+
+.success-banner p {
+  margin: 0;
+  color: #1b5e20;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.badge {
+  background: #003087;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-left: 10px;
+  vertical-align: middle;
+}
