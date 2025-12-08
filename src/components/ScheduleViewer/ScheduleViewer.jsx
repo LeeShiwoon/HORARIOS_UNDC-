@@ -21,14 +21,40 @@ function ScheduleViewer({ user, onNavigateBack }) {
   const [showConnectionTest, setShowConnectionTest] = useState(false);
   const [successMessage, setSuccessMessage] = useState('');
 
-  // Verificar conexión y cargar horario existente al montar
+  // Estado para la barra de progreso
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [fitness, setFitness] = useState(null); // Nuevo: Fitness Score
+  const [generationStatus, setGenerationStatus] = useState(''); // 'running', 'completed', 'failed'
+  const pollingIntervalRef = useRef(null);
+
+  // Verificar conexión y estado inicial
   useEffect(() => {
     const init = async () => {
       await testConnection();
-      await loadLatestSchedule();
+
+      // ESTRATEGIA: "Resume on Load"
+      const savedJobId = localStorage.getItem('active_job_id');
+
+      if (savedJobId) {
+        console.log("🔄 Reanudando trabajo pendiente:", savedJobId);
+        setIsGenerating(true);
+        startPolling(savedJobId);
+      } else {
+        await loadLatestSchedule();
+      }
     };
     init();
+
+    return () => stopPolling();
   }, []);
+
+  const stopPolling = () => {
+    if (pollingIntervalRef.current) {
+      clearInterval(pollingIntervalRef.current);
+      pollingIntervalRef.current = null;
+    }
+  };
 
   const testConnection = async () => {
     setError(null);
@@ -60,25 +86,92 @@ function ScheduleViewer({ user, onNavigateBack }) {
   const handleGenerateSchedule = async () => {
     if (!window.confirm('¿Estás seguro de generar un nuevo horario? Esto reemplazará la vista actual.')) return;
 
-    setLoading(true);
+    setLoading(true); // Bloquea UI general
+    setIsGenerating(true); // Activa vista de progreso
+    setProgress(0);
+    setFitness(null);
+    setGenerationStatus('iniciando');
     setError(null);
     setSuccessMessage('');
 
     try {
-      const result = await generateSchedules();
+      // 1. Iniciar el trabajo
+      const startResult = await generateSchedules();
 
-      if (result.success) {
-        setScheduleData(result.data.schedule);
+      if (startResult.success && startResult.data && startResult.data.job_id) {
+        const jobId = startResult.data.job_id;
+
+        // PERSISTENCIA: Guardar ID para reanudar si se recarga la página
+        localStorage.setItem('active_job_id', jobId);
+
+        startPolling(jobId);
+      } else {
+        throw new Error(startResult.message || 'No se recibió ID del trabajo');
+      }
+    } catch (err) {
+      setError('Error al iniciar la generación: ' + err.message);
+      setLoading(false);
+      setIsGenerating(false);
+      localStorage.removeItem('active_job_id');
+    }
+  };
+
+  const startPolling = (jobId) => {
+    // Evitar múltiples intervalos
+    if (pollingIntervalRef.current) return;
+
+    // Poll cada 1 segundos
+    pollingIntervalRef.current = setInterval(async () => {
+      try {
+        const result = await checkGenerationProgress(jobId);
+
+        if (result.success && result.data) {
+          const { status, progress, fitness: currentFitness, result: finalResult } = result.data;
+
+          setProgress(progress);
+          setGenerationStatus(status);
+          if (currentFitness !== undefined) setFitness(currentFitness);
+
+          if (status === 'completed') {
+            stopPolling();
+            finishGeneration(finalResult);
+            localStorage.removeItem('active_job_id'); // Limpiar persistencia
+          } else if (status === 'failed') {
+            stopPolling();
+            setError('La generación falló en el servidor.');
+            setLoading(false);
+            setIsGenerating(false);
+            localStorage.removeItem('active_job_id'); // Limpiar persistencia
+          }
+        }
+      } catch (err) {
+        console.error("Error polling progress:", err);
+
+        // Manejo de error 404 (Job perdido/Servidor reiniciado)
+        if (err.message && (err.message.includes('404') || err.message.includes('not found'))) {
+          stopPolling();
+          setIsGenerating(false);
+          setLoading(false);
+          localStorage.removeItem('active_job_id');
+          console.warn("Trabajo no encontrado, limpiando sesión.");
+        }
+      }
+    }, 1000);
+  };
+
+  const finishGeneration = (finalResult) => {
+    setTimeout(() => {
+      if (finalResult && finalResult.schedule) {
+        setScheduleData(finalResult.schedule);
         setSuccessMessage('✨ ¡Nuevo horario generado con éxito!');
         setTimeout(() => setSuccessMessage(''), 5000);
       } else {
-        setError(result.message || 'Error al generar el horario');
+        setError('El proceso terminó pero no devolvió datos válidos.');
       }
-    } catch (err) {
-      setError('Error inesperado al generar el horario');
-    } finally {
       setLoading(false);
-    }
+      setIsGenerating(false);
+      setProgress(100);
+    }, 500); // Pequeña pausa para ver el 100%
   };
 
   const handleSaveSchedule = async () => {
@@ -261,10 +354,10 @@ function ScheduleViewer({ user, onNavigateBack }) {
             <p>Ejecutar algoritmo genético para crear nuevos horarios.</p>
             <button
               onClick={handleGenerateSchedule}
-              disabled={loading || !connectionStatus?.success}
+              disabled={loading || !connectionStatus?.success || isGenerating}
               className="btn-primary btn-generate"
             >
-              {loading ? '⚙️ Procesando...' : '🧬 Generar Nuevo Horario'}
+              {isGenerating ? '⏳ Procesando...' : '🧬 Generar Nuevo Horario'}
             </button>
           </div>
 
@@ -273,13 +366,37 @@ function ScheduleViewer({ user, onNavigateBack }) {
             <p>Guardar el horario actual en Google Sheets.</p>
             <button
               onClick={handleSaveSchedule}
-              disabled={loading || !scheduleData}
+              disabled={loading || !scheduleData || isGenerating}
               className={`btn-primary btn-save ${!scheduleData ? 'disabled' : ''}`}
             >
-              {loading ? '💾 Guardando...' : '✅ Guardar Cambios'}
+              {loading && !isGenerating ? '💾 Guardando...' : '✅ Guardar Cambios'}
             </button>
           </div>
         </div>
+
+        {/* BARRA DE PROGRESO */}
+        {isGenerating && (
+          <div className="progress-section">
+            <h3>🧬 Evolucionando Horarios...</h3>
+            <div className="progress-bar-container">
+              <div
+                className="progress-bar-fill"
+                style={{ width: `${progress}%` }}
+              ></div>
+            </div>
+            <div className="progress-stats">
+              <span>Progreso: {Math.round(progress)}%</span>
+              <span>Estado: {generationStatus === 'running' ? 'Optimizando...' : generationStatus}</span>
+            </div>
+            {fitness !== null && (
+              <div className="fitness-display">
+                <span className="fitness-label">Nivel de Optimización (Fitness):</span>
+                <span className="fitness-value">{fitness}</span>
+              </div>
+            )}
+            <p className="progress-hint">Esto puede tomar unos segundos. Por favor espera a que el algoritmo converja.</p>
+          </div>
+        )}
 
         {/* Controles de Carga */}
         <div className="controls-section">

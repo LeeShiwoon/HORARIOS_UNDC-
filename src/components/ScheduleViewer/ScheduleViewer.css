@@ -862,3 +862,26 @@
     transform: translateY(0);
   }
 }
+
+.fitness-display {
+  margin-top: 15px;
+  background: #212529;
+  color: #00ff00;
+  padding: 10px 20px;
+  border-radius: 8px;
+  display: inline-flex;
+  gap: 10px;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  border: 1px solid #444;
+}
+
+.fitness-label {
+  color: #aaa;
+}
+
+.fitness-value {
+  color: #00ff00;
+  text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+}
