@@ -1,3 +1,5 @@
+import PropTypes from 'prop-types';
+
 /**
  * Componente Alert - Mensajes de alerta
  * Variantes: info, success, warning, error
@@ -50,5 +52,12 @@ export function Alert({
     </div>
   );
 }
+
+Alert.propTypes = {
+  children: PropTypes.node.isRequired,
+  variant: PropTypes.oneOf(['info', 'success', 'warning', 'error']),
+  className: PropTypes.string,
+  onClose: PropTypes.func,
+};
 
 export default Alert;

@@ -1,4 +1,5 @@
 import { forwardRef } from 'react';
+import PropTypes from 'prop-types';
 
 /**
  * Componente Input - Input reutilizable
@@ -46,5 +47,12 @@ export const Input = forwardRef(({
 });
 
 Input.displayName = 'Input';
+
+Input.propTypes = {
+  label: PropTypes.string,
+  error: PropTypes.string,
+  className: PropTypes.string,
+  icon: PropTypes.node,
+};
 
 export default Input;

@@ -1,4 +1,5 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect, useMemo } from 'react';
+import PropTypes from 'prop-types';
 import { 
   signInWithEmailAndPassword,
   signInWithPopup,
@@ -99,7 +100,7 @@ export function AuthProvider({ children }) {
     return errorMessages[code] || 'Error al iniciar sesión';
   };
 
-  const value = {
+  const value = useMemo(() => ({
     user,
     loading,
     error,
@@ -108,7 +109,7 @@ export function AuthProvider({ children }) {
     logout,
     clearError,
     isAuthenticated: !!user,
-  };
+  }), [user, loading, error]);
 
   return (
     <AuthContext.Provider value={value}>
@@ -116,5 +117,9 @@ export function AuthProvider({ children }) {
     </AuthContext.Provider>
   );
 }
+
+AuthProvider.propTypes = {
+  children: PropTypes.node.isRequired,
+};
 
 export default AuthContext;

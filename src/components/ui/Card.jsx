@@ -1,3 +1,5 @@
+import PropTypes from 'prop-types';
+
 /**
  * Componente Card - Contenedor tipo tarjeta
  */
@@ -30,6 +32,13 @@ export function Card({
   );
 }
 
+Card.propTypes = {
+  children: PropTypes.node,
+  className: PropTypes.string,
+  hover: PropTypes.bool,
+  padding: PropTypes.oneOf(['none', 'sm', 'md', 'lg']),
+};
+
 export function CardHeader({ children, className = '' }) {
   return (
     <div className={`mb-4 ${className}`}>
@@ -37,6 +46,11 @@ export function CardHeader({ children, className = '' }) {
     </div>
   );
 }
+
+CardHeader.propTypes = {
+  children: PropTypes.node,
+  className: PropTypes.string,
+};
 
 export function CardTitle({ children, className = '' }) {
   return (
@@ -46,6 +60,11 @@ export function CardTitle({ children, className = '' }) {
   );
 }
 
+CardTitle.propTypes = {
+  children: PropTypes.node,
+  className: PropTypes.string,
+};
+
 export function CardContent({ children, className = '' }) {
   return (
     <div className={className}>
@@ -53,5 +72,10 @@ export function CardContent({ children, className = '' }) {
     </div>
   );
 }
+
+CardContent.propTypes = {
+  children: PropTypes.node,
+  className: PropTypes.string,
+};
 
 export default Card;

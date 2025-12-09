@@ -1,3 +1,5 @@
+import PropTypes from 'prop-types';
+
 /**
  * Componente Button - Botón reutilizable
  * Variantes: primary, secondary, outline, ghost, danger, google
@@ -42,5 +44,15 @@ export function Button({
     </button>
   );
 }
+
+Button.propTypes = {
+  children: PropTypes.node,
+  variant: PropTypes.oneOf(['primary', 'secondary', 'outline', 'ghost', 'danger', 'google']),
+  size: PropTypes.oneOf(['sm', 'md', 'lg', 'xl']),
+  className: PropTypes.string,
+  disabled: PropTypes.bool,
+  loading: PropTypes.bool,
+  icon: PropTypes.node,
+};
 
 export default Button;

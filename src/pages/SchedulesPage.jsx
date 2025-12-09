@@ -3,6 +3,7 @@
  * Conecta con el backend del algoritmo genético
  */
 import { useState, useEffect } from 'react';
+import PropTypes from 'prop-types';
 import { Header, Footer } from '../components/layout';
 import { Button, Card, Alert, Spinner } from '../components/ui';
 import { useSchedules } from '../hooks';
@@ -77,34 +78,9 @@ function SchedulesPage({ onNavigateBack }) {
           
           {showConnectionTest && (
             <div className="mt-4 p-4 bg-gray-50 rounded-lg">
-              {connectionStatus === null ? (
-                <div className="flex items-center gap-3 text-gray-500">
-                  <Spinner size="sm" />
-                  <p>Verificando conexión...</p>
-                </div>
-              ) : connectionStatus.success ? (
-                <div className="flex items-start gap-3 text-green-700">
-                  <span className="text-2xl">✅</span>
-                  <div>
-                    <h4 className="font-semibold">Conexión Exitosa</h4>
-                    <p className="text-sm">{connectionStatus.message}</p>
-                    <code className="text-xs bg-gray-200 px-2 py-1 rounded mt-2 inline-block">
-                      {import.meta.env.VITE_API_BASE_URL}
-                    </code>
-                  </div>
-                </div>
-              ) : (
-                <div className="flex items-start gap-3 text-red-700">
-                  <span className="text-2xl">❌</span>
-                  <div>
-                    <h4 className="font-semibold">Error de Conexión</h4>
-                    <p className="text-sm">{connectionStatus.message}</p>
-                    {connectionStatus.error && (
-                      <p className="text-xs text-red-500 mt-1">{connectionStatus.error}</p>
-                    )}
-                  </div>
-                </div>
-              )}
+              <ConnectionStatusDisplay 
+                connectionStatus={connectionStatus} 
+              />
               
               <Button 
                 variant="outline" 
@@ -223,9 +199,9 @@ function SchedulesPage({ onNavigateBack }) {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gray-200">
-                    {schedules.map((session, index) => (
+                    {schedules.map((session) => (
                       <tr 
-                        key={index}
+                        key={`${session.curso || session.clase}-${session.dia}-${session.hora_inicio || session.horaInicio}-${session.aula}`}
                         className="hover:bg-gray-50 transition-colors"
                       >
                         <td className="px-4 py-3 font-medium text-gray-800">
@@ -288,5 +264,57 @@ function SchedulesPage({ onNavigateBack }) {
     </div>
   );
 }
+
+SchedulesPage.propTypes = {
+  onNavigateBack: PropTypes.func.isRequired,
+};
+
+// Componente auxiliar para mostrar el estado de conexión
+function ConnectionStatusDisplay({ connectionStatus }) {
+  if (connectionStatus === null) {
+    return (
+      <div className="flex items-center gap-3 text-gray-500">
+        <Spinner size="sm" />
+        <p>Verificando conexión...</p>
+      </div>
+    );
+  }
+
+  if (connectionStatus.success) {
+    return (
+      <div className="flex items-start gap-3 text-green-700">
+        <span className="text-2xl">✅</span>
+        <div>
+          <h4 className="font-semibold">Conexión Exitosa</h4>
+          <p className="text-sm">{connectionStatus.message}</p>
+          <code className="text-xs bg-gray-200 px-2 py-1 rounded mt-2 inline-block">
+            {import.meta.env.VITE_API_BASE_URL}
+          </code>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex items-start gap-3 text-red-700">
+      <span className="text-2xl">❌</span>
+      <div>
+        <h4 className="font-semibold">Error de Conexión</h4>
+        <p className="text-sm">{connectionStatus.message}</p>
+        {connectionStatus.error && (
+          <p className="text-xs text-red-500 mt-1">{connectionStatus.error}</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+ConnectionStatusDisplay.propTypes = {
+  connectionStatus: PropTypes.shape({
+    success: PropTypes.bool,
+    message: PropTypes.string,
+    error: PropTypes.string,
+  }),
+};
 
 export default SchedulesPage;

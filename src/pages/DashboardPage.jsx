@@ -2,6 +2,7 @@
  * DashboardPage - Página principal después del login
  * Información sobre el proyecto y algoritmos genéticos
  */
+import PropTypes from 'prop-types';
 import { Header, Footer } from '../components/layout';
 import { Button, Card } from '../components/ui';
 
@@ -172,6 +173,12 @@ function ReasonCard({ icon, title, description }) {
   );
 }
 
+ReasonCard.propTypes = {
+  icon: PropTypes.string.isRequired,
+  title: PropTypes.string.isRequired,
+  description: PropTypes.string.isRequired,
+};
+
 // Componente auxiliar para los pasos del algoritmo
 function ComponentStep({ number, title, description }) {
   return (
@@ -186,5 +193,15 @@ function ComponentStep({ number, title, description }) {
     </div>
   );
 }
+
+ComponentStep.propTypes = {
+  number: PropTypes.number.isRequired,
+  title: PropTypes.string.isRequired,
+  description: PropTypes.string.isRequired,
+};
+
+DashboardPage.propTypes = {
+  onNavigateToSchedules: PropTypes.func.isRequired,
+};
 
 export default DashboardPage;

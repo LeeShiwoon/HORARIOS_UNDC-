@@ -2,7 +2,7 @@ import { useState, useCallback } from 'react';
 import { auth } from '../lib/firebase';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
-const API_TIMEOUT = parseInt(import.meta.env.VITE_API_TIMEOUT || '30000');
+const API_TIMEOUT = Number.parseInt(import.meta.env.VITE_API_TIMEOUT || '30000', 10);
 
 /**
  * Hook para realizar peticiones a la API del backend

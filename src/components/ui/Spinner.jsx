@@ -1,3 +1,5 @@
+import PropTypes from 'prop-types';
+
 /**
  * Componente Spinner - Indicador de carga
  */
@@ -21,6 +23,11 @@ export function Spinner({ size = 'md', className = '' }) {
   );
 }
 
+Spinner.propTypes = {
+  size: PropTypes.oneOf(['sm', 'md', 'lg', 'xl']),
+  className: PropTypes.string,
+};
+
 /**
  * Componente LoadingScreen - Pantalla de carga completa
  */
@@ -32,5 +39,9 @@ export function LoadingScreen({ message = 'Cargando...' }) {
     </div>
   );
 }
+
+LoadingScreen.propTypes = {
+  message: PropTypes.string,
+};
 
 export default Spinner;

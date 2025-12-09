@@ -32,15 +32,22 @@ function Header() {
       {showLogoutModal && (
         <div 
           className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
-          onClick={cancelLogout}
         >
-          <div 
-            className="bg-white rounded-xl shadow-2xl p-6 max-w-md mx-4 animate-in fade-in zoom-in duration-200"
-            onClick={(e) => e.stopPropagation()}
+          {/* Overlay clickeable para cerrar */}
+          <button
+            type="button"
+            className="absolute inset-0 w-full h-full cursor-default bg-transparent border-none"
+            onClick={cancelLogout}
+            aria-label="Cerrar modal"
+          />
+          <dialog 
+            open
+            className="relative bg-white rounded-xl shadow-2xl p-6 max-w-md mx-4 animate-in fade-in zoom-in duration-200"
+            aria-labelledby="logout-modal-title"
           >
             <div className="text-center mb-4">
               <span className="text-4xl">⚠️</span>
-              <h3 className="text-xl font-bold text-gray-800 mt-2">
+              <h3 id="logout-modal-title" className="text-xl font-bold text-gray-800 mt-2">
                 Confirmar Cierre de Sesión
               </h3>
             </div>
@@ -56,7 +63,7 @@ function Header() {
                 Sí, Cerrar Sesión
               </Button>
             </div>
-          </div>
+          </dialog>
         </div>
       )}
 

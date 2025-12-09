@@ -4,7 +4,7 @@
  */
 import { useState } from 'react';
 import { useAuth } from '../context';
-import { Button, Input, Card, Alert, Spinner } from '../components/ui';
+import { Button, Input, Card, Alert } from '../components/ui';
 import logo from '../assets/images/logo/logo.png';
 
 function LoginPage() {
@@ -142,8 +142,7 @@ function LoginPage() {
                 onClick={() => setLoginMethod('email')}
                 disabled={isLoading}
               >
-                <span className="mr-2">📧</span>
-                Iniciar con Correo Institucional
+                <span className="mr-2">📧</span>Iniciar con Correo Institucional
               </Button>
             </div>
           )}
